@@ -108,7 +108,7 @@ export function WorldMapPin({ label = "We are here" }: { label?: string }) {
       <circle cx={PIN.x} cy={PIN.y} r={4} fill="#d4af5a" />
 
       <foreignObject x={PIN.x - 76} y={PIN.y - 68} width="150" height="34">
-        <div xmlns="http://www.w3.org/1999/xhtml" className="flex justify-end pr-1">
+        <div className="flex justify-end pr-1">
           <span className="whitespace-nowrap rounded-full border border-white/15 bg-void/90 px-3 py-1 text-[11px] font-medium text-bone shadow-lg">
             {label}
           </span>
