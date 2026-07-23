@@ -138,7 +138,7 @@ await project.launch();
   const activeFeature = features[activeTab];
 
   return (
-    <section className="w-full bg-black py-24 px-4 md:px-8 text-white font-sans antialiased overflow-hidden">
+    <section className="w-full bg-black py-10 px-4 md:px-8 text-white font-sans antialiased overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col gap-16">
         {/* Hero Header */}
         <div className="flex flex-col gap-6 max-w-3xl">
