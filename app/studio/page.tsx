@@ -69,7 +69,7 @@ export default function StudioPage() {
                    }}
                />
             </div>
-               <p className="mt-6 text-lg leading-relaxed text-bone/60">
+               <p className="pt-4 mt-6 text-lg leading-relaxed text-bone/60">
                 Custos Stator Technologies designs and builds the systems
                 businesses run on — web platforms, applied AI, and geospatial
                 intelligence — engineered by one team, end to end.

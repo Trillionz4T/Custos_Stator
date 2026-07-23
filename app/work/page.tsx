@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/navbar";
@@ -19,6 +20,12 @@ import heroPreviewOne from "../../public/images/contractr.png";
 import heroPreviewTwo from "../../public/images/benford.png";
 import heroPreviewThree from "../../public/images/shalom.png";
 import heroPreviewFour from "../../public/images/saas.png";
+
+// next/image is a regular React component and forwards refs fine, so
+// framer-motion can wrap it just like it would wrap a raw <img>. This gives
+// us Next's automatic image optimization (resizing, lazy loading, LCP hints)
+// without losing any of the animation.
+const MotionImage = motion(Image);
 
 const projects = [
   {
@@ -143,11 +150,11 @@ export default function WorkPage() {
 
       <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20">
         {/* Hero accent — a slow, continuous spin, like a piece turning on a plinth */}
-        <motion.img
-          src={infiniteI.src}
+        <MotionImage
+          src={infiniteI}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute -top-10 right-[-40px] hidden w-[170px] opacity-70 md:block lg:w-[200px]"
+          className="pointer-events-none absolute -top-10 right-[-40px] hidden h-auto w-[170px] opacity-70 md:block lg:w-[200px]"
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
         />
@@ -181,10 +188,13 @@ export default function WorkPage() {
                   whileHover={{ y: -16, zIndex: 20 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
-                  <img
-                    src={heroPreviewImages[i].src}
+                  <Image
+                    src={heroPreviewImages[i]}
                     alt={`${project.name} preview`}
-                    className="h-full w-full object-cover"
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                    priority={i === 0}
                   />
                 </motion.div>
               ))}
@@ -217,10 +227,10 @@ export default function WorkPage() {
                     >
                       {project.initial}
                     </span>
-                    <motion.img
-                      src={projectVisuals[i % projectVisuals.length].src}
+                    <MotionImage
+                      src={projectVisuals[i % projectVisuals.length]}
                       alt={`${project.name} — 3D render`}
-                      className="absolute w-[150px] sm:w-[190px] lg:w-[220px]"
+                      className="absolute h-auto w-[150px] sm:w-[190px] lg:w-[220px]"
                       animate={{
                         rotate: reversed ? [0, -360] : [0, 360],
                         y: [-10, 10],

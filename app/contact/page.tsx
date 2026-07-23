@@ -140,7 +140,7 @@ export default function ContactPage() {
           src={niceThree.src}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute -top-8 right-[-20px] hidden w-[150px] opacity-30 lg:block"
+          className="pointer-events-none absolute -top-8 right-[-20px] w-[150px] opacity-30 lg:block"
           animate={{ scale: [1, 1.04, 1] }}
           transition={{ repeat: Infinity, repeatType: "mirror", duration: 6, ease: "easeInOut" }}
         />
